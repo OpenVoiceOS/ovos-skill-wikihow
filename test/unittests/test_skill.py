@@ -57,5 +57,39 @@ class TestHandleIntent(unittest.TestCase):
         skill.speak_dialog.assert_called_with("howto_failure")
 
 
+class TestGuiForEverySession(unittest.TestCase):
+    def _speaking_skill(self):
+        skill = _make_skill()
+        skill.gui = MagicMock()
+        skill.speak_dialog = MagicMock()
+        skill.speak = MagicMock()
+        skill.set_context = MagicMock()
+        return skill
+
+    def _how_to(self):
+        return {"title": "Boil an egg",
+                "steps": [{"summary": "Boil.", "description": "Wait.",
+                           "picture": "http://example.com/a.jpg"}]}
+
+    def test_speak_how_to_shows_image_for_non_default_session(self):
+        from ovos_bus_client.session import Session
+        skill = self._speaking_skill()
+        sess = Session("satellite")
+        skill.session_results[sess.session_id] = {}
+        skill.speak_how_to(self._how_to(), sess)
+        skill.gui.show_image.assert_called_once_with(
+            caption="Boil an egg", url="http://example.com/a.jpg",
+            override_idle=True, override_animations=True)
+        skill.gui.release.assert_called_once_with()
+
+    def test_stop_session_releases_gui_for_non_default_session(self):
+        from ovos_bus_client.session import Session
+        skill = self._speaking_skill()
+        sess = Session("satellite")
+        skill.session_results[sess.session_id] = {"selected": True}
+        self.assertTrue(skill.stop_session(sess))
+        skill.gui.release.assert_called_once_with()
+
+
 if __name__ == "__main__":
     unittest.main()

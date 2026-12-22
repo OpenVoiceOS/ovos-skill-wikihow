@@ -1,12 +1,11 @@
 """Common-query how-tos of several sessions, driven by bus messages."""
-from unittest.mock import MagicMock
+from unittest.mock import MagicMock, patch
 
 import pytest
 from ovos_bus_client.message import Message
 from ovos_bus_client.session import Session
-from ovos_utils.fakebus import FakeBus
-
 from ovos_skill_wikihow import WikiHowSkill
+from ovos_utils.fakebus import FakeBus
 
 
 @pytest.fixture
@@ -44,8 +43,6 @@ def _select(skill, session_id, phrase):
           {"phrase": phrase, "answer": "intro", "skill_id": "test.wikihow"})
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError,
-                   reason="ovos-skill-wikihow#145")
 def test_query_of_another_session_keeps_a_pending_result(skill):
     _query(skill, "kitchen", "how to boil an egg")
     _query(skill, "office", "how to tie a tie")
@@ -60,3 +57,17 @@ def test_selected_result_is_read(skill):
     assert skill.errors == []
     assert _steps(skill) == ["First, how to boil an egg.", "Then wait."]
     assert skill.session_results == {}
+
+
+def test_old_unselected_result_is_removed(skill):
+    with patch("ovos_skill_wikihow.time") as clock:
+        clock.monotonic.return_value = 1000
+        _query(skill, "lost", "how to boil an egg")
+        _query(skill, "reading", "how to boil an egg")
+        skill.session_results["reading"]["selected"] = True
+        clock.monotonic.return_value += skill.PENDING_RESULT_SECONDS
+        _query(skill, "office", "how to tie a tie")
+        assert set(skill.session_results) == {"lost", "reading", "office"}
+        clock.monotonic.return_value += 1
+        _query(skill, "kitchen", "how to tie a tie")
+    assert set(skill.session_results) == {"reading", "office", "kitchen"}

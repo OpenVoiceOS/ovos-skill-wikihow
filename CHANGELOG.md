@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.7.4a1](https://github.com/OpenVoiceOS/ovos-skill-wikihow/tree/0.7.4a1) (2026-12-22)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wikihow/compare/0.7.3a3...0.7.4a1)
+
+**Merged pull requests:**
+
+- fix: show GUI pages for every session [\#143](https://github.com/OpenVoiceOS/ovos-skill-wikihow/pull/143) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.7.3a3](https://github.com/OpenVoiceOS/ovos-skill-wikihow/tree/0.7.3a3) (2026-10-29)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wikihow/compare/0.7.3a2...0.7.3a3)
@@ -82,19 +90,19 @@
 
 ## [0.7.0a1](https://github.com/OpenVoiceOS/ovos-skill-wikihow/tree/0.7.0a1) (2026-09-17)
 
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wikihow/compare/0.6.0a1...0.7.0a1)
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wikihow/compare/0.5.0a1...0.7.0a1)
 
 **Merged pull requests:**
 
 - feat\(locale\): fill fr-FR and it-IT gaps against en-US [\#115](https://github.com/OpenVoiceOS/ovos-skill-wikihow/pull/115) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
-## [0.6.0a1](https://github.com/OpenVoiceOS/ovos-skill-wikihow/tree/0.6.0a1) (2026-09-17)
-
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wikihow/compare/0.5.0a1...0.6.0a1)
-
 ## [0.5.0a1](https://github.com/OpenVoiceOS/ovos-skill-wikihow/tree/0.5.0a1) (2026-09-17)
 
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wikihow/compare/0.4.5a1...0.5.0a1)
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wikihow/compare/0.6.0a1...0.5.0a1)
+
+## [0.6.0a1](https://github.com/OpenVoiceOS/ovos-skill-wikihow/tree/0.6.0a1) (2026-09-17)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wikihow/compare/0.4.5a1...0.6.0a1)
 
 **Merged pull requests:**
 
@@ -411,17 +419,9 @@
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wikihow/compare/0.2.14a1...0.2.14)
 
-**Merged pull requests:**
-
-- Release 0.2.14a1 [\#40](https://github.com/OpenVoiceOS/ovos-skill-wikihow/pull/40) ([github-actions[bot]](https://github.com/apps/github-actions))
-
 ## [0.2.14a1](https://github.com/OpenVoiceOS/ovos-skill-wikihow/tree/0.2.14a1) (2025-01-04)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wikihow/compare/0.2.13...0.2.14a1)
-
-**Merged pull requests:**
-
-- refactor: new common query decorators [\#39](https://github.com/OpenVoiceOS/ovos-skill-wikihow/pull/39) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.2.13](https://github.com/OpenVoiceOS/ovos-skill-wikihow/tree/0.2.13) (2024-12-02)
 

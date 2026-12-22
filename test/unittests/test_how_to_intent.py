@@ -4,9 +4,8 @@ from unittest.mock import MagicMock
 import pytest
 from ovos_bus_client.message import Message
 from ovos_bus_client.session import Session
-from ovos_utils.fakebus import FakeBus
-
 from ovos_skill_wikihow import WikiHowSkill
+from ovos_utils.fakebus import FakeBus
 
 
 @pytest.fixture
@@ -35,11 +34,6 @@ def _steps(skill):
     return [call.args[1]["step"] for call in skill.speak_dialog.call_args_list]
 
 
-XFAIL = pytest.mark.xfail(strict=True, raises=AssertionError,
-                          reason="ovos-skill-wikihow#144")
-
-
-@XFAIL
 @pytest.mark.parametrize("session_id", ["default", "satellite"])
 def test_intent_reads_every_step(skill, session_id):
     _emit(skill, "test.wikihow:wikihow", session_id, {"query": "boil an egg"})
@@ -48,7 +42,6 @@ def test_intent_reads_every_step(skill, session_id):
     assert skill.session_results == {}
 
 
-@XFAIL
 def test_stop_ends_an_intent_how_to(skill):
     skill.speak_dialog.side_effect = lambda *args, **kwargs: _emit(
         skill, "test.wikihow.stop", "satellite")

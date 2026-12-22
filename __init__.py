@@ -187,7 +187,21 @@ class WikiHowSkill(OVOSSkill):
 
         LOG.debug("end of HowTo")
         self.session_results.pop(sess.session_id)
-        self.gui.release()
+        self._release_gui(sess)
+
+    def _release_gui(self, sess: Session) -> None:
+        """
+        Remove the how-to page from the screen of one session.
+
+        Args:
+            sess (Session): The session whose how-to ended or stopped.
+        """
+        if sess.session_id == "default":
+            self.gui.release()
+        else:
+            # release() also emits mycroft.gui.screen.close with no session,
+            # which closes the page of the "default" session
+            self.gui.clear()
 
     # intents
     @intent_handler('wikihow.intent')
@@ -273,7 +287,7 @@ class WikiHowSkill(OVOSSkill):
         if (session.session_id in self.session_results and
                 self.session_results[session.session_id].get("selected")):
             self.session_results[session.session_id]["stop_signaled"] = True
-            self.gui.release()
+            self._release_gui(session)
             return True
         return False
 

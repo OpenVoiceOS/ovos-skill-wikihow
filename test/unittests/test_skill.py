@@ -7,7 +7,6 @@ import json
 import unittest
 from unittest.mock import MagicMock
 
-import pytest
 from ovos_bus_client.message import Message
 from ovos_bus_client.session import Session
 from ovos_utils.fakebus import FakeBus
@@ -75,7 +74,6 @@ class TestGuiForEverySession(unittest.TestCase):
                            "picture": "http://example.com/a.jpg"}]}
 
     def test_speak_how_to_shows_image_for_non_default_session(self):
-        from ovos_bus_client.session import Session
         skill = self._speaking_skill()
         sess = Session("satellite")
         skill.session_results[sess.session_id] = {}
@@ -83,15 +81,6 @@ class TestGuiForEverySession(unittest.TestCase):
         skill.gui.show_image.assert_called_once_with(
             caption="Boil an egg", url="http://example.com/a.jpg",
             override_idle=True, override_animations=True)
-        skill.gui.release.assert_called_once_with()
-
-    def test_stop_session_releases_gui_for_non_default_session(self):
-        from ovos_bus_client.session import Session
-        skill = self._speaking_skill()
-        sess = Session("satellite")
-        skill.session_results[sess.session_id] = {"selected": True}
-        self.assertTrue(skill.stop_session(sess))
-        skill.gui.release.assert_called_once_with()
 
 
 class TestGuiWireSessions(unittest.TestCase):
@@ -138,15 +127,11 @@ class TestGuiWireSessions(unittest.TestCase):
                  if t == "gui.page.show"]
         self.assertEqual(shown, [("satellite", ["SYSTEM_ImageFrame"])])
 
-    @pytest.mark.xfail(strict=True, reason="OpenVoiceOS/ovos-skill-wikihow#143: "
-                       "satellite release closes the default session's page")
     def test_satellite_end_leaves_the_local_screen(self):
         self._read_how_to("satellite")
         self.assertEqual(self._sessions(*self.CLOSING),
                          [("gui.clear.namespace", "satellite")])
 
-    @pytest.mark.xfail(strict=True, reason="OpenVoiceOS/ovos-skill-wikihow#143: "
-                       "satellite release closes the default session's page")
     def test_satellite_stop_leaves_the_local_screen(self):
         self.skill.session_results["default"] = {"selected": True}
         self.skill.session_results["satellite"] = {"selected": True}

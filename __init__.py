@@ -1,5 +1,6 @@
 import os
 import re
+import time
 from typing import Dict, List, Optional, Tuple, Any
 from ovos_plugin_manager.templates.language import LanguageTranslator, LanguageDetector
 
@@ -38,6 +39,9 @@ def _normalize_text(text: str) -> str:
 
 class WikiHowSkill(OVOSSkill):
     TIMEOUT_SECONDS_PER_SENTENCE: int = 30
+    # The common-query pipeline selects an answer a few seconds after the query
+    # (max_response_wait is 4 s by default). An older result was not selected.
+    PENDING_RESULT_SECONDS: int = 60
 
     def __init__(self, *args, **kwargs) -> None:
         """
@@ -258,11 +262,15 @@ class WikiHowSkill(OVOSSkill):
         sess = SessionManager.get()
         # prune stale entries for other sessions that were never selected,
         # otherwise self.session_results grows unbounded (losing candidates
-        # are never popped by speak_how_to since they never get to speak)
-        for sid in [sid for sid in self.session_results if sid != sess.session_id
-                    and not self.session_results[sid].get("selected")]:
-            self.session_results.pop(sid, None)
+        # are never popped by speak_how_to since they never get to speak).
+        # A recent entry stays: its question:action can still arrive.
+        now = time.monotonic()
+        for sid, result in list(self.session_results.items()):
+            if (sid != sess.session_id and not result.get("selected")
+                    and now - result["time"] > self.PENDING_RESULT_SECONDS):
+                self.session_results.pop(sid, None)
         self.session_results[sess.session_id] = {"phrase": phrase,
+                                                 "time": now,
                                                  "image": None,
                                                  "lang": lang,
                                                  "stop_signaled": False,

@@ -219,6 +219,10 @@ class WikiHowSkill(OVOSSkill):
             self.remove_context("WikiHow")
         else:
             sess = SessionManager.get(message)
+            # speak_how_to, can_stop and stop_session read this entry
+            self.session_results[sess.session_id] = {"how_to": how_to,
+                                                     "stop_signaled": False,
+                                                     "selected": True}
             self.speak_how_to(how_to, sess)
 
     def cq_callback(self, utterance: str, answer: str, lang: str):

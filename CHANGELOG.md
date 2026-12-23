@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.7.5a1](https://github.com/OpenVoiceOS/ovos-skill-wikihow/tree/0.7.5a1) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wikihow/compare/0.7.4a1...0.7.5a1)
+
+**Merged pull requests:**
+
+- fix: read the how-to steps for wikihow.intent [\#147](https://github.com/OpenVoiceOS/ovos-skill-wikihow/pull/147) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.7.4a1](https://github.com/OpenVoiceOS/ovos-skill-wikihow/tree/0.7.4a1) (2026-12-22)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wikihow/compare/0.7.3a3...0.7.4a1)
@@ -403,17 +411,9 @@
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wikihow/compare/0.2.15a1...0.2.15)
 
-**Merged pull requests:**
-
-- Release 0.2.15a1 [\#42](https://github.com/OpenVoiceOS/ovos-skill-wikihow/pull/42) ([github-actions[bot]](https://github.com/apps/github-actions))
-
 ## [0.2.15a1](https://github.com/OpenVoiceOS/ovos-skill-wikihow/tree/0.2.15a1) (2025-01-24)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wikihow/compare/0.2.14...0.2.15a1)
-
-**Merged pull requests:**
-
-- fix: basque syntax error [\#41](https://github.com/OpenVoiceOS/ovos-skill-wikihow/pull/41) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.2.14](https://github.com/OpenVoiceOS/ovos-skill-wikihow/tree/0.2.14) (2025-01-04)
 

@@ -127,19 +127,21 @@ class TestGuiWireSessions(unittest.TestCase):
                  if t == "gui.page.show"]
         self.assertEqual(shown, [("satellite", ["SYSTEM_ImageFrame"])])
 
-    def test_satellite_end_leaves_the_local_screen(self):
+    def test_satellite_end_closes_only_its_screen(self):
         self._read_how_to("satellite")
         self.assertEqual(self._sessions(*self.CLOSING),
-                         [("gui.clear.namespace", "satellite")])
+                         [("gui.clear.namespace", "satellite"),
+                          ("mycroft.gui.screen.close", "satellite")])
 
-    def test_satellite_stop_leaves_the_local_screen(self):
+    def test_satellite_stop_closes_only_its_screen(self):
         self.skill.session_results["default"] = {"selected": True}
         self.skill.session_results["satellite"] = {"selected": True}
         self._emit("test.wikihow.stop", "satellite")
         self.assertTrue(self.skill.session_results["satellite"]["stop_signaled"])
         self.assertNotIn("stop_signaled", self.skill.session_results["default"])
         self.assertEqual(self._sessions(*self.CLOSING),
-                         [("gui.clear.namespace", "satellite")])
+                         [("gui.clear.namespace", "satellite"),
+                          ("mycroft.gui.screen.close", "satellite")])
 
     def test_local_end_and_stop_close_the_local_screen(self):
         closed = [("gui.clear.namespace", "default"),

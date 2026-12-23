@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.7.6a1](https://github.com/OpenVoiceOS/ovos-skill-wikihow/tree/0.7.6a1) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wikihow/compare/0.7.5a1...0.7.6a1)
+
+**Merged pull requests:**
+
+- fix: keep a pending how-to when another session asks [\#148](https://github.com/OpenVoiceOS/ovos-skill-wikihow/pull/148) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.7.5a1](https://github.com/OpenVoiceOS/ovos-skill-wikihow/tree/0.7.5a1) (2026-12-23)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wikihow/compare/0.7.4a1...0.7.5a1)
@@ -395,17 +403,9 @@
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wikihow/compare/0.3.0a1...0.3.0)
 
-**Merged pull requests:**
-
-- Release 0.3.0a1 [\#44](https://github.com/OpenVoiceOS/ovos-skill-wikihow/pull/44) ([github-actions[bot]](https://github.com/apps/github-actions))
-
 ## [0.3.0a1](https://github.com/OpenVoiceOS/ovos-skill-wikihow/tree/0.3.0a1) (2025-02-03)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wikihow/compare/0.2.15...0.3.0a1)
-
-**Merged pull requests:**
-
-- feat: wikihow persona [\#43](https://github.com/OpenVoiceOS/ovos-skill-wikihow/pull/43) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.2.15](https://github.com/OpenVoiceOS/ovos-skill-wikihow/tree/0.2.15) (2025-01-24)
 

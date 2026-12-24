@@ -34,7 +34,7 @@ A question that does not name wikiHow reaches the skill through the common query
 
 When a sentence that names wikiHow finds no article, the skill says "i am not sure", "i don't know" or "i tried searching wiki how but couldn't find anything".
 
-Other languages have their own forms, for example `comment faire {query}` (fr-FR), `wie kann ich {query}` (de-DE) and `como posso {query}` (pt-PT). In ca-ES, da-DK, es-CO and es-ES, a "how" question does not work through common query, so use a sentence that names wikiHow. [Voice commands](docs/voice-commands.md#languages) shows each language.
+Other languages have their own forms, for example `comment faire {query}` (fr-FR), `wie kann ich {query}` (de-DE) and `como posso {query}` (pt-PT). A "how" question does not work through common query in ca-ES, da-DK, es-CO, es-ES, fa-IR, kab, pl-PL, ru-RU and sv-SE. In these languages, use a sentence that names wikiHow. [Voice commands](docs/voice-commands.md#languages) shows each language.
 
 ## Settings
 

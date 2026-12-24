@@ -46,7 +46,9 @@ All the forms are in [locale/en-US/wikihow.intent](../locale/en-US/wikihow.inten
 
 The common query pipeline handles these sentences. Add `ovos-common-query-pipeline-plugin` to `intents.pipeline` in `mycroft.conf`, near the end of the list. The test [test_common_query_howto_surface.py](../test/end2end/test_common_query_howto_surface.py) shows one such list.
 
-The pipeline has its own rules for what a question is. It needs three words or more and a question word of the language. It also rejects some words. See the [plugin source](https://github.com/OpenVoiceOS/ovos-common-query-pipeline-plugin) and its `locale` folder. A language with no folder there gets no common query answer.
+The pipeline has its own rules for what a question is. It needs three words or more and a question word of the language. It also rejects some words. See the [plugin source](https://github.com/OpenVoiceOS/ovos-common-query-pipeline-plugin) and its `locale` folder.
+
+The pipeline reads the question words from a `QuestionWord.voc` list there. It can use the list of a close variant, for example es-ES for es-CO. A language with no such list gets no common query answer.
 
 Then the skill applies its own checks.
 
@@ -61,11 +63,11 @@ Then the skill applies its own checks.
 
 The blocked words win over the forms. For example, "how to install linux" and "can you tell me how to boil an egg" get no answer from this skill.
 
-The skill then searches wikiHow with the whole sentence. The pipeline waits a limited time for the answer, set by its `max_response_wait` key (4 seconds by default). When several skills answer, the pipeline selects one answer.
+The skill then searches wikiHow with the whole sentence. The pipeline waits a limited time for the answer. The key `max_response_wait` under `intents.ovos-common-query-pipeline-plugin` in `mycroft.conf` sets this time. The default `mycroft.conf` gives 6 seconds. When several skills answer, the pipeline selects one answer.
 
 ## Languages
 
-For common query, the skill reads `howto.intent` for `lang` and for each entry of `secondary_langs` in `mycroft.conf`. The language tag must be equal to the name of a folder in `locale/`. The skill keeps one set of forms for each language. With two variants of one language, such as pt-PT and pt-BR, only one set stays.
+For common query, the skill reads `howto.intent` for `lang` and for each entry of `secondary_langs` in `mycroft.conf`. The language and region of each tag must match a folder in `locale/`. Thus `en-US` and `en-us` work, and `en` does not. The skill keeps one set of forms for each language. With two variants of one language, such as pt-PT and pt-BR, only one set stays.
 
 The table shows one form of `howto.intent` and one form of `wikihow.intent`. The last column is the wikiHow site that the skill searches.
 
@@ -95,8 +97,8 @@ The table shows one form of `howto.intent` and one form of `wikihow.intent`. The
 
 Common query has two known limits.
 
-- In ca-ES, da-DK, es-CO and es-ES, the blocked words of the skill include the word for "how". A "how" question in these languages gets no common query answer from this skill. This is a known defect.
-- The `locale` folder of the pipeline plugin has no list for fa-IR, kab, pl-PL, ru-RU and sv-SE. The forms of these languages do not work through that pipeline.
+- In ca-ES, da-DK, es-CO and es-ES, the blocked words of the skill include the word for "how". A "how" question in these languages gets no common query answer from this skill.
+- The pipeline plugin has no question word list (`QuestionWord.voc`) for fa-IR, kab, pl-PL, ru-RU and sv-SE. The forms of these languages do not work through that pipeline.
 
 In these languages, use a sentence that names wikiHow.
 

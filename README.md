@@ -19,7 +19,7 @@ The newest stable release requires `ovos-workshop` below 8.0.0. These pages desc
 
 Run the command in the environment that runs OpenVoiceOS, and then restart OpenVoiceOS. The skill needs an internet connection to read wikiHow.
 
-A question that does not name wikiHow reaches the skill through the common query pipeline. The default `intents.pipeline` list does not hold that pipeline. Install `ovos-common-query-pipeline-plugin` and add it to the list in `mycroft.conf`. See [Voice commands](docs/voice-commands.md).
+A question that does not name wikiHow reaches the skill through the common query pipeline. The default `intents.pipeline` list does not hold that pipeline. Install the plugin with `uv pip install --prerelease=allow ovos-common-query-pipeline-plugin`, because its newest stable release also requires `ovos-workshop` below 8.0.0. Then add it to the list in `mycroft.conf`. See [Voice commands](docs/voice-commands.md).
 
 ## What to say
 

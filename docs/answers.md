@@ -42,7 +42,7 @@ The skill takes the list of wikiHow sites from the `pywikihow` library. For a la
 
 - It searches the English site with your words. It does not translate your question before the search.
 - It translates the title and the steps with the plugin that `language.translation_module` names in `mycroft.conf`.
-- It does not translate the introduction. On the common query path, you hear the introduction in English.
+- It does not translate the introduction. On the common query path, you hear the introduction in English. See [issue 157](https://github.com/OpenVoiceOS/ovos-skill-wikihow/issues/157).
 
 The [language table](voice-commands.md#languages) marks these languages "English, translated".
 

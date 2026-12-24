@@ -61,7 +61,7 @@ Then the skill applies its own checks.
 
 2. The sentence must match a form of `howto.intent`, such as `how do i {query}`, `how to {query}`, `what are the steps to {query}` or `i want to know how to {query}`. All the forms are in [locale/en-US/howto.intent](../locale/en-US/howto.intent).
 
-The blocked words win over the forms. For example, "how to install linux" and "can you tell me how to boil an egg" get no answer from this skill.
+The blocked words win over the forms. For example, "how to install linux" and "can you tell me how to boil an egg" get no answer from this skill. See [issue 156](https://github.com/OpenVoiceOS/ovos-skill-wikihow/issues/156).
 
 The skill then searches wikiHow with the whole sentence. The pipeline waits a limited time for the answer. The key `max_response_wait` under `intents.ovos-common-query-pipeline-plugin` in `mycroft.conf` sets this time. The default `mycroft.conf` gives 6 seconds. When several skills answer, the pipeline selects one answer.
 
@@ -97,8 +97,8 @@ The table shows one form of `howto.intent` and one form of `wikihow.intent`. The
 
 Common query has two limits.
 
-- In ca-ES, da-DK, es-CO and es-ES, the blocked words of the skill include the word for "how". A "how" question in these languages gets no common query answer from this skill.
-- The pipeline plugin has no question word list (`QuestionWord.voc`) for fa-IR, kab, pl-PL, ru-RU and sv-SE. The forms of these languages do not work through that pipeline.
+- In ca-ES, da-DK, es-CO and es-ES, the blocked words of the skill include the word for "how". A "how" question in these languages gets no common query answer from this skill. See [issue 156](https://github.com/OpenVoiceOS/ovos-skill-wikihow/issues/156).
+- The pipeline plugin has no question word list (`QuestionWord.voc`) for fa-IR, kab, pl-PL, ru-RU and sv-SE. The forms of these languages do not work through that pipeline. See [issue 117](https://github.com/OpenVoiceOS/ovos-common-query-pipeline-plugin/issues/117).
 
 In these languages, use a sentence that names wikiHow.
 

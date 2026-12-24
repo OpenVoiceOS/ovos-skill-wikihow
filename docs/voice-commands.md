@@ -95,7 +95,7 @@ The table shows one form of `howto.intent` and one form of `wikihow.intent`. The
 | ru-RU | `Как {query}` | `поиск {query} на wikihow` | ru.wikihow.com |
 | sv-SE | `hur kan jag {query}` | `vad säger wikihow om {query}` | English, translated |
 
-Common query has two known limits.
+Common query has two limits.
 
 - In ca-ES, da-DK, es-CO and es-ES, the blocked words of the skill include the word for "how". A "how" question in these languages gets no common query answer from this skill.
 - The pipeline plugin has no question word list (`QuestionWord.voc`) for fa-IR, kab, pl-PL, ru-RU and sv-SE. The forms of these languages do not work through that pipeline.

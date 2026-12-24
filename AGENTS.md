@@ -16,7 +16,7 @@
 
 ## Commands
 
-The system packages `swig` and `libfann-dev` are necessary. Install into the `.venv` of the clone, and install again after a code change:
+Install into the `.venv` of the clone, and install again after a code change:
 
 ```bash
 uv venv

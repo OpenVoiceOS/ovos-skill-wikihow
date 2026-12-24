@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.7.7a2](https://github.com/OpenVoiceOS/ovos-skill-wikihow/tree/0.7.7a2) (2026-12-24)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wikihow/compare/0.7.7a1...0.7.7a2)
+
+**Merged pull requests:**
+
+- docs: rewrite the README and add a docs folder [\#158](https://github.com/OpenVoiceOS/ovos-skill-wikihow/pull/158) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.7.7a1](https://github.com/OpenVoiceOS/ovos-skill-wikihow/tree/0.7.7a1) (2026-12-23)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wikihow/compare/0.7.6a1...0.7.7a1)
@@ -114,19 +122,19 @@
 
 ## [0.7.0a1](https://github.com/OpenVoiceOS/ovos-skill-wikihow/tree/0.7.0a1) (2026-09-17)
 
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wikihow/compare/0.6.0a1...0.7.0a1)
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wikihow/compare/0.5.0a1...0.7.0a1)
 
 **Merged pull requests:**
 
 - feat\(locale\): fill fr-FR and it-IT gaps against en-US [\#115](https://github.com/OpenVoiceOS/ovos-skill-wikihow/pull/115) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
-## [0.6.0a1](https://github.com/OpenVoiceOS/ovos-skill-wikihow/tree/0.6.0a1) (2026-09-17)
-
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wikihow/compare/0.5.0a1...0.6.0a1)
-
 ## [0.5.0a1](https://github.com/OpenVoiceOS/ovos-skill-wikihow/tree/0.5.0a1) (2026-09-17)
 
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wikihow/compare/0.4.5a1...0.5.0a1)
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wikihow/compare/0.6.0a1...0.5.0a1)
+
+## [0.6.0a1](https://github.com/OpenVoiceOS/ovos-skill-wikihow/tree/0.6.0a1) (2026-09-17)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wikihow/compare/0.4.5a1...0.6.0a1)
 
 **Merged pull requests:**
 
@@ -385,11 +393,6 @@
 ## [0.3.2a1](https://github.com/OpenVoiceOS/ovos-skill-wikihow/tree/0.3.2a1) (2025-04-11)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-wikihow/compare/0.3.1...0.3.2a1)
-
-**Merged pull requests:**
-
-- Release 0.3.2a1 [\#48](https://github.com/OpenVoiceOS/ovos-skill-wikihow/pull/48) ([github-actions[bot]](https://github.com/apps/github-actions))
-- fix: extend keyword blacklist [\#47](https://github.com/OpenVoiceOS/ovos-skill-wikihow/pull/47) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.3.1](https://github.com/OpenVoiceOS/ovos-skill-wikihow/tree/0.3.1) (2025-02-25)
 
